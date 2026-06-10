@@ -1,0 +1,79 @@
+# Example rclone.conf showing the pool pattern used by CloudPool.
+#
+# Place real config at ~/.config/rclone/rclone.conf (Linux/macOS)
+# or %APPDATA%\rclone\rclone.conf (Windows). Run `rclone config` first
+# to set up each provider remote interactively — it handles OAuth.
+#
+# Then add the [pool] union remote and optional [vault] crypt remote
+# from this template.
+#
+# Read more:
+#   https://rclone.org/union/
+#   https://rclone.org/crypt/
+
+# ─── Per-provider remotes (created by `rclone config`) ──────────────────────
+# Each Google Drive account gives 15 GB free.
+
+[gdrive1]
+type = drive
+scope = drive
+token = {"access_token":"...","refresh_token":"...","expiry":"..."}
+
+[gdrive2]
+type = drive
+scope = drive
+token = {"access_token":"...","refresh_token":"...","expiry":"..."}
+
+# OneDrive personal — 5 GB free per account.
+[onedrive1]
+type = onedrive
+token = {"access_token":"..."}
+drive_id = ...
+drive_type = personal
+
+# Box — 10 GB free per account.
+[box1]
+type = box
+token = {"access_token":"..."}
+
+# MEGA — 20 GB free per account.
+[mega1]
+type = mega
+user = you+mega1@example.com
+pass = <obscured>
+
+# pCloud — 10 GB free (with tasks completed).
+[pcloud1]
+type = pcloud
+token = {"access_token":"..."}
+
+# ─── The union: one virtual drive across them all ──────────────────────────
+# create_policy = lus  → write new files to the upstream with the LEAST USED SPACE
+# search_policy = ff   → first-found wins on reads (fast)
+# action_policy = epff → existing-path first-found for renames/deletes
+#
+# Add new upstreams to this list as you create accounts. Order doesn't matter
+# for writes with `lus`; for reads `ff` returns the first hit.
+
+[pool]
+type = union
+upstreams = gdrive1: gdrive2: onedrive1: box1: mega1: pcloud1:
+create_policy = lus
+search_policy = ff
+action_policy = epff
+
+# ─── Optional: client-side encryption wrap ─────────────────────────────────
+# Once you have data in `pool:` you can wrap it so providers see only
+# encrypted filenames + contents. Generate the password and salt with:
+#     rclone config       # → n) new remote → crypt → generate password
+# Then migrate existing data: `rclone move pool: vault:` (slow!).
+#
+# DO NOT lose the password. There is no recovery.
+
+[vault]
+type = crypt
+remote = pool:encrypted
+password = <obscured-by-rclone-config>
+password2 = <obscured-by-rclone-config>
+filename_encryption = standard
+directory_name_encryption = true

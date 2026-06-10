@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+.DS_Store
+.env
+.env.local
+*.log
+*.tsbuildinfo
+
+# Generated alongside vite.config.ts when composite TS configs emit
+web/vite.config.js
+web/vite.config.d.ts
+
+# Local data
+backend/data/
+rclone/config/
+rclone/cache/
+
+# Editor
+.vscode/
+.idea/

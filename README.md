@@ -1,26 +1,124 @@
-# Tasmia Rahman <img src="https://user-images.githubusercontent.com/1303154/88677602-1635ba80-d120-11ea-84d8-d263ba5fc3c0.gif" width="28px" alt="hi">
+# CloudPool
 
-Hi there, good people! I am a Software Developer at [Extravagant Company](https://extravagant.limited). I love to code and solve problems 🖥️
+Pool many free cloud storage accounts (Google Drive, OneDrive, Box, MEGA, pCloud,
+Koofr, Dropbox, ...) into one virtual drive. Self-hosted, reachable from your phone
+over [Tailscale](https://tailscale.com), installable as a PWA on iOS.
 
-#### Things I code with
+> Built on [rclone](https://rclone.org)'s `union` backend. Most of the heavy lifting
+> (OAuth, transfers, retries, 40+ providers) is rclone. This repo is the UX layer:
+> a small backend that wraps rclone's HTTP API and a React PWA on top.
 
-[![SASS Badge](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)](#) [![Javascript Badge](https://img.shields.io/badge/-Javascript-F0DB4F?style=for-the-badge&labelColor=black&logo=javascript&logoColor=F0DB4F)](#) [![React Badge](https://img.shields.io/badge/-React-61DBFB?style=for-the-badge&labelColor=black&logo=react&logoColor=61DBFB)](#) [![Next.js Badge](https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](#) [![Nodejs Badge](https://img.shields.io/badge/-Nodejs-3C873A?style=for-the-badge&labelColor=black&logo=node.js&logoColor=3C873A)](#) [![Express.js Badge](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](#) [![MongoDB Badge](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)](#) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) [![VSCode Badge](https://img.shields.io/badge/Visual_Studio-5C2D91?style=for-the-badge&logo=visual%20studio&logoColor=white)](#) [![Git Badge](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)](#)
+## Status
 
-## 💡 Skills
-&nbsp;&nbsp;&nbsp;&nbsp;<b><i>Programming Language </i></b> ⚡ C, JavaScript, PHP<br />
-&nbsp;&nbsp;&nbsp; <b><i>Web Technology </i></b>📃 NextJS, Reactjs, TailwindCSS, NodeJS, ExpressJS, Python <br />
-&nbsp;&nbsp;&nbsp;&nbsp;<b><i>Database </i></b>📊 MySQL, PostgreSQL, TimescaleDB, MongoDB<br />
-&nbsp;&nbsp;&nbsp; <b><i>DevOps Technology </i></b>📃 Docker, Kubernetes, Jenkins, AWS, Robot Framework<br />
-&nbsp;&nbsp;&nbsp;&nbsp;<b><i>Processes </i></b>⚙️ Agile, Kanban<br />
+Personal project, work in progress. Roadmap is split into phases:
 
+- **Phase 3** — backend skeleton: Express + SQLite, password+JWT auth, file list / upload / download / accounts endpoints proxying `rclone rcd`. ✅
+- **Phase 4** — web PWA: React + Vite + Tailwind, installable on iOS via Safari "Add to Home Screen". ✅
+- Phase 5 — tus resumable uploads
+- Phase 6 — metadata index + search
+- Phase 7 — accounts dashboard polish + in-app OAuth flow
+- Phase 8 — optional `crypt` wrapping for E2E encryption
+- Phase 9 — iOS Photos auto-offload via Shortcuts
 
-## 🪂 My hobbies
-&nbsp;&nbsp;&nbsp;&nbsp; 🌍 Traveling<br />
-&nbsp;&nbsp;&nbsp;&nbsp; 📷 Photography<br />
-&nbsp;&nbsp;&nbsp;&nbsp; 🚴‍♀️Cycling<br />
+## ⚠️ Read this first
 
+Creating many free accounts to extend storage violates the ToS of Google, Microsoft,
+Dropbox, etc. They cluster-ban — one trigger and every account tied to your phone/IP
+can be locked. **Do not store the only copy of anything important here.** Treat it as
+a tier for bulk media where loss is annoying but survivable.
 
-## 🔍 I am looking for
-&nbsp;&nbsp;&nbsp;&nbsp;🏢 Colaboration. Feel free to [contact me](https://www.linkedin.com/in/tanjinrahman/) through Linkedin to discuss!
+## Architecture
 
-[![forthebadge](https://img.shields.io/badge/linkedin-follow%20me-%230077B5.svg?&style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/tanjinrahman/)
+```
+iPhone PWA ──Tailscale──► home machine ──► rclone rcd ──► crypt? ──► union
+                          backend (Node)                              ├─ gdrive-01
+                          SQLite index                                ├─ gdrive-02
+                                                                      ├─ onedrive-01
+                                                                      ├─ mega-01
+                                                                      └─ ...
+```
+
+## Getting started
+
+### 1. Configure rclone
+
+Install rclone locally OR use the bundled Docker setup.
+
+```bash
+brew install rclone                                  # macOS
+# or
+curl https://rclone.org/install.sh | sudo bash       # Linux
+```
+
+Create your first remote:
+
+```bash
+rclone config
+# → n) new remote → name: gdrive1 → storage: drive → follow OAuth prompts
+```
+
+Repeat for every account. Then edit `~/.config/rclone/rclone.conf` and add the
+`union` and (optionally) `crypt` blocks shown in `rclone/rclone.conf.example`.
+
+Verify:
+
+```bash
+rclone about pool:   # shows combined free space across all upstreams
+rclone lsd  pool:    # lists top-level directories
+```
+
+### 2. Start the rclone daemon
+
+```bash
+rclone rcd \
+  --rc-addr=127.0.0.1:5572 \
+  --rc-user=admin \
+  --rc-pass=YOUR_RCLONE_PASS \
+  --rc-serve
+```
+
+Or via the bundled compose file (binds your rclone config from `./rclone/config`):
+
+```bash
+RCLONE_PASS=YOUR_RCLONE_PASS docker compose up -d rclone
+```
+
+### 3. Backend
+
+```bash
+cd backend
+cp .env.example .env
+# edit .env: ADMIN_PASSWORD, JWT_SECRET, RCLONE_PASS, POOL_REMOTE
+npm install
+npm run dev          # http://localhost:3000
+```
+
+### 4. Web
+
+```bash
+cd web
+npm install
+npm run dev          # http://localhost:5173 — proxies /api → :3000
+```
+
+Visit http://localhost:5173 and log in.
+
+### 5. From your iPhone (Tailscale)
+
+1. Install Tailscale on the home machine and on your iPhone (free personal tier).
+2. Build the web for production: `cd web && npm run build`. The backend serves the
+   built `web/dist` at `/`.
+3. Open `http://<machine>.<tailnet>.ts.net:3000` on iPhone Safari.
+4. Share → **Add to Home Screen**. The app icon appears like a native app.
+
+## Layout
+
+```
+backend/    Express + SQLite + JWT — wraps rclone rcd HTTP API
+web/        Vite + React + Tailwind + vite-plugin-pwa
+rclone/     Example config showing union + crypt pattern
+```
+
+## License
+
+MIT for the code in this repo. rclone is MIT-licensed separately.

@@ -1,0 +1,20 @@
+services:
+  rclone:
+    image: rclone/rclone:latest
+    container_name: cloudpool-rclone
+    restart: unless-stopped
+    command: >
+      rcd
+      --rc-addr=0.0.0.0:5572
+      --rc-user=${RCLONE_USER:-admin}
+      --rc-pass=${RCLONE_PASS:-changeme}
+      --rc-allow-origin=*
+      --rc-serve
+      --log-level=INFO
+    ports:
+      - "127.0.0.1:5572:5572"
+    volumes:
+      - ${RCLONE_CONFIG_DIR:-./rclone/config}:/config/rclone
+      - ${RCLONE_CACHE_DIR:-./rclone/cache}:/data/cache
+    environment:
+      - PHP_TZ=UTC
