@@ -1,26 +1,32 @@
 # Tasmia Rahman <img src="https://user-images.githubusercontent.com/1303154/88677602-1635ba80-d120-11ea-84d8-d263ba5fc3c0.gif" width="28px" alt="hi">
 
-Hi there, good people! I am a Software Developer at [Extravagant Company](https://extravagant.limited). I love to code and solve problems 🖥️
+Hi there, good people! I am a Software Engineer at [Exolyt](https://exolyt.com/). I have 5+ years of experience building data-intensive web applications, from React interfaces to backend APIs, data pipelines and deployment 🖥️
 
 #### Things I code with
 
-[![SASS Badge](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)](#) [![Javascript Badge](https://img.shields.io/badge/-Javascript-F0DB4F?style=for-the-badge&labelColor=black&logo=javascript&logoColor=F0DB4F)](#) [![React Badge](https://img.shields.io/badge/-React-61DBFB?style=for-the-badge&labelColor=black&logo=react&logoColor=61DBFB)](#) [![Next.js Badge](https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](#) [![Nodejs Badge](https://img.shields.io/badge/-Nodejs-3C873A?style=for-the-badge&labelColor=black&logo=node.js&logoColor=3C873A)](#) [![Express.js Badge](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](#) [![MongoDB Badge](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)](#) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) [![VSCode Badge](https://img.shields.io/badge/Visual_Studio-5C2D91?style=for-the-badge&logo=visual%20studio&logoColor=white)](#) [![Git Badge](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)](#)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-000000?style=for-the-badge&logo=javascript&logoColor=F0DB4F) ![React](https://img.shields.io/badge/React-000000?style=for-the-badge&logo=react&logoColor=61DBFB) ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-3C873A?style=for-the-badge&logo=nodedotjs&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 
 ## 💡 Skills
-&nbsp;&nbsp;&nbsp;&nbsp;<b><i>Programming Language </i></b> ⚡ C, JavaScript, PHP<br />
-&nbsp;&nbsp;&nbsp; <b><i>Web Technology </i></b>📃 NextJS, Reactjs, TailwindCSS, NodeJS, ExpressJS, Python <br />
-&nbsp;&nbsp;&nbsp;&nbsp;<b><i>Database </i></b>📊 MySQL, PostgreSQL, TimescaleDB, MongoDB<br />
-&nbsp;&nbsp;&nbsp; <b><i>DevOps Technology </i></b>📃 Docker, Kubernetes, Jenkins, AWS, Robot Framework<br />
-&nbsp;&nbsp;&nbsp;&nbsp;<b><i>Processes </i></b>⚙️ Agile, Kanban<br />
 
+- **Languages:** TypeScript, JavaScript, Python
+- **Frontend:** React, Next.js, Redux, Tailwind CSS
+- **Backend:** Node.js, Express, REST APIs, BullMQ, Swagger/OpenAPI
+- **Databases and search:** PostgreSQL, TimescaleDB, Redis, Typesense, MySQL, MongoDB
+- **DevOps:** Docker, Kubernetes, AWS, GitHub Actions, ArgoCD, Grafana
+- **Testing:** Jest, React Testing Library, Playwright
+
+## 🌱 Currently exploring
+
+System design and data engineering, including a personal data lakehouse built with Apache Airflow, TimescaleDB and S3.
+
+## 🎓 Education
+
+Software Engineering, Hive Helsinki (42 Network)
 
 ## 🪂 My hobbies
-&nbsp;&nbsp;&nbsp;&nbsp; 🌍 Traveling<br />
-&nbsp;&nbsp;&nbsp;&nbsp; 📷 Photography<br />
-&nbsp;&nbsp;&nbsp;&nbsp; 🚴‍♀️Cycling<br />
 
+🌍 Traveling, 📷 photography and 🚴‍♀️ cycling
 
-## 🔍 I am looking for
-&nbsp;&nbsp;&nbsp;&nbsp;🏢 Colaboration. Feel free to [contact me](https://www.linkedin.com/in/tanjinrahman/) through Linkedin to discuss!
+## 🔍 Get in touch
 
-[![forthebadge](https://img.shields.io/badge/linkedin-follow%20me-%230077B5.svg?&style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/tanjinrahman/)
+I am open to collaboration. Feel free to [contact me on LinkedIn](https://www.linkedin.com/in/tanjinrahman/)!
